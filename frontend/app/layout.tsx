@@ -37,8 +37,8 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth">
-      <body>
+    <html lang="en" data-scroll-behavior="smooth" className="scroll-smooth [scrollbar-width:none] [-webkit-text-size-adjust:100%] [text-size-adjust:100%]">
+      <body className="m-0 min-h-screen bg-[var(--bg)] text-[var(--ink)] font-[system-ui,sans-serif] text-[17px] leading-[1.5] [-webkit-tap-highlight-color:transparent]">
         <noscript>
           <style>{`#veil{display:none}.site.opening #logo{position:static;width:100%;height:100%}.site.closed nav,.site.closed .hero>*,.site.closed h1 .w{opacity:1;transform:none;filter:none}.rise{opacity:1;transform:none}`}</style>
         </noscript>
