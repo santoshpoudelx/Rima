@@ -5,9 +5,11 @@ import "./globals.css";
 const description = "Some things shout to be noticed. We would rather be remembered.";
 
 export const metadata: Metadata = {
-  // set NEXT_PUBLIC_SITE_URL to your real domain so social previews work
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
-  title: "Rima · Grace with a voice",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://rima.com.np"),
+  alternates: {
+    canonical: "/",
+  },
+  title: "Rima",
   description,
   icons: {
     icon: [
