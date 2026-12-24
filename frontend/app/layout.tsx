@@ -1,15 +1,17 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
 
 const description = "Some things shout to be noticed. We would rather be remembered.";
+const socialImage = "/logo-transparent-1024.png";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://rima.com.np"),
-  alternates: {
-    canonical: "/",
+  metadataBase: siteUrl,
+  title: {
+    default: "Rima all in one tools for your business",
+    template: "%s | Rima",
   },
-  title: "Rima",
   description,
   icons: {
     icon: [
@@ -21,11 +23,16 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    title: "Rima · Grace with a voice",
+    siteName: "Rima",
+    locale: "en_NP",
+    title: "Rima all in one tools for your business",
     description,
-    images: [{ url: "/og-image.png", width: 1200, height: 630 }],
+    images: [{ url: socialImage, width: 1024, height: 1024, alt: "Rima" }],
   },
-  twitter: { card: "summary_large_image" },
+  twitter: {
+    card: "summary",
+    images: [socialImage],
+  },
 };
 
 export const viewport: Viewport = {

@@ -20,6 +20,32 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+<<<<<<< Updated upstream
+=======
+## Backend API
+
+Set `NEXT_PUBLIC_API_URL` in `.env.local` to the API origin. Use
+`http://localhost:8080` for local backend development and
+`https://api.rima.com.np` in production; see `.env.example`. Set the matching
+value in the deployment environment before building the app.
+
+## Firebase Authentication
+
+Authentication is handled by the backend; no Firebase credentials are exposed
+to the browser. Keep Firebase and Google OAuth credentials in the backend
+environment only. Enable Email/Password, Google, and Anonymous providers in
+Firebase Authentication. Email/password accounts receive a verification link,
+and reset requests use Firebase's password-reset link. New email/password and
+Google accounts request a welcome email from the backend; anonymous accounts
+do not.
+
+## CI
+
+GitHub Actions checks dependency advisories, ESLint, TypeScript, and the
+production build on pushes, pull requests, and a weekly schedule. Vercel handles
+deployment separately.
+
+>>>>>>> Stashed changes
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

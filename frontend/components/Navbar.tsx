@@ -86,10 +86,15 @@ export default function Navbar({ children }: { children: ReactNode }) {
           <a href="#about" className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-4 font-medium text-[var(--soft)] no-underline transition-colors hover:bg-[var(--bg)] hover:text-[var(--ink)] max-[360px]:px-2.5" onClick={() => setMenuOpen(false)}>About</a>
           <a href="#blogs" className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-4 font-medium text-[var(--soft)] no-underline transition-colors hover:bg-[var(--bg)] hover:text-[var(--ink)] max-[360px]:px-2.5" onClick={() => setMenuOpen(false)}>Blogs</a>
         </nav>
+<<<<<<< Updated upstream
         <div className="header-actions col-[3] justify-self-end flex items-center gap-2 max-[640px]:col-[2] max-[640px]:row-[1] max-[640px]:gap-1.5">
           <button className="discord-login min-h-11 whitespace-nowrap rounded-[14px] border border-[var(--line)] bg-[var(--disabled-surface)] px-4 text-[16px] font-semibold text-[var(--disabled-ink)] cursor-not-allowed max-[360px]:px-3 max-[360px]:text-[14px]" type="button" aria-label="Login with Discord (unavailable)" disabled>
             Login with Discord
           </button>
+=======
+        <div className="header-actions">
+          <Link className="site-login-link" href="/login">Sign in</Link>
+>>>>>>> Stashed changes
           <button
             ref={menuButton}
             className="mobile-menu-toggle hidden h-11 w-11 items-center justify-center rounded-[14px] border border-[var(--line)] bg-[var(--surface)] p-2.5 text-[var(--ink)] cursor-pointer max-[640px]:inline-flex"
