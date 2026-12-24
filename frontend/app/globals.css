@@ -52,10 +52,6 @@ body:has(.site.opening) {
     transform-origin: 0 0
 }
 
-<<<<<<< Updated upstream
-.site.closed nav,
-.site.closed .discord-login {
-=======
 #veil {
     position: fixed;
     inset: 0;
@@ -613,15 +609,13 @@ nav,
 
 .site.closed nav,
 .site.closed .site-login-link,
+.site.closed .discord-login,
 .site.closed .hero>*:not(#river) {
->>>>>>> Stashed changes
     opacity: 0;
     transform: translateY(28px);
     transition: none
 }
 
-<<<<<<< Updated upstream
-=======
 .site.closed .hero>h1 {
     opacity: 1;
     transform: none
@@ -650,25 +644,47 @@ h1 .w {
 
 @media (prefers-reduced-motion:reduce) {
     html {
-        scroll-behavior: auto
-    }
-
-    *,
-    *::before,
-    *::after {
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: .01ms !important;
         scroll-behavior: auto !important
     }
 
+    .site.closed nav,
+    .site.closed .site-login-link,
+    .site.closed .discord-login,
+    .site.closed .hero>*:not(#river),
+    .site.closed h1 .w {
+        opacity: 1;
+        transform: none;
+        filter: none
+    }
+
+    nav,
+    .hero>*:not(#river) {
+        transition: opacity 0s, transform 0s
+    }
+
+    .site-login-link {
+        transition: opacity 0s, transform 0s, background-color .2s ease
+    }
+
+    h1 .w,
     .rise {
         opacity: 1;
-        transform: none
+        transform: none;
+        filter: none;
+        transition: none
     }
 
     #tale i {
-        opacity: 1
+        opacity: 1;
+        transition: none
+    }
+
+    li b {
+        transition: color .3s
+    }
+
+    li:hover b {
+        translate: none
     }
 }
 
@@ -702,7 +718,6 @@ h1 .w {
     }
 }
 
->>>>>>> Stashed changes
 .pulse {
     position: fixed;
     border: 2px solid var(--ink);
@@ -719,23 +734,6 @@ h1 .w {
     pointer-events: none;
     z-index: 1002
 }
-
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto
-    }
-
-    *,
-    *::before,
-    *::after {
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: .01ms !important;
-        scroll-behavior: auto !important
-    }
-}
-<<<<<<< Updated upstream
-=======
 
 @media (max-width:640px) {
     header {
@@ -907,4 +905,3 @@ h1 .w {
         max-width: 32ch
     }
 }
->>>>>>> Stashed changes
