@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { FRAMES } from "@/lib/frames";
 import { startOpening } from "@/lib/opening";
@@ -96,7 +97,36 @@ export default function Navbar({ children }: { children: ReactNode }) {
         </div>
       </header>
 
-      <main className="site-main">{children}</main>
+      <main className="site-main grid w-[min(100%,1160px)] gap-5 mx-auto px-[clamp(20px,5vw,56px)] pt-7 pb-[88px] max-[640px]:gap-4 max-[640px]:px-5 max-[640px]:pb-16">{children}</main>
+
+      <footer className="mx-auto mb-5 w-[min(calc(100%-40px),1160px)] overflow-hidden rounded-[28px] border border-[var(--line)] bg-[#202225] text-white max-[640px]:mb-3 max-[640px]:w-[calc(100%-32px)] max-[640px]:rounded-[22px]">
+        <div className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-8 px-[clamp(24px,5vw,56px)] pt-10 max-[640px]:grid-cols-1 max-[640px]:gap-6 max-[640px]:pt-8">
+          <div>
+            <Image
+              src="/Rima-footer.svg"
+              alt="Rima"
+              width={1085}
+              height={400}
+              className="h-auto w-[min(520px,72%)] max-[640px]:w-[88%]"
+            />
+          </div>
+          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-10 gap-y-3 pb-2 text-[15px] max-[640px]:pb-0">
+            <Link href="/" className="text-white/75 no-underline transition-colors hover:text-white">Home</Link>
+            <a href="#about" className="text-white/75 no-underline transition-colors hover:text-white">About</a>
+            <a href="#blogs" className="text-white/75 no-underline transition-colors hover:text-white">Blogs</a>
+            <a href="#projects" className="text-white/75 no-underline transition-colors hover:text-white">Projects</a>
+          </nav>
+        </div>
+        <div className="mx-[clamp(24px,5vw,56px)] mt-8 flex items-center justify-between gap-4 border-t border-white/10 py-5 max-[640px]:mt-6 max-[640px]:flex-col max-[640px]:items-start">
+          <p className="m-0 text-[13px] text-white/55">&copy; 2026 Rima</p>
+          <button type="button" disabled aria-label="Join Rima on Discord (unavailable)" className="inline-flex min-h-11 items-center gap-2 rounded-[12px] bg-[#5865F2] px-5 text-[15px] font-semibold text-white opacity-80 cursor-not-allowed">
+            <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5 fill-current">
+              <path d="M19.54 5.33A16.9 16.9 0 0 0 15.35 4l-.51 1.04a15.7 15.7 0 0 0-5.68 0L8.65 4a16.9 16.9 0 0 0-4.19 1.33C1.82 9.42 1.05 13.4 1.37 17.33A16.7 16.7 0 0 0 6.42 19.8l1.02-1.66a10.7 10.7 0 0 1-1.61-.78l.39-.31a11.9 11.9 0 0 0 11.56 0l.39.31c-.5.28-1.04.54-1.61.78l1.02 1.66a16.7 16.7 0 0 0 5.05-2.47c.38-4.56-.65-8.51-3.09-12ZM8.44 15.21c-1 0-1.82-.92-1.82-2.05s.8-2.06 1.82-2.06c1.03 0 1.84.93 1.82 2.06 0 1.13-.8 2.05-1.82 2.05Zm7.12 0c-1 0-1.82-.92-1.82-2.05s.8-2.06 1.82-2.06c1.03 0 1.84.93 1.82 2.06 0 1.13-.79 2.05-1.82 2.05Z" />
+            </svg>
+            Join Discord
+          </button>
+        </div>
+      </footer>
     </div>
   );
 }
