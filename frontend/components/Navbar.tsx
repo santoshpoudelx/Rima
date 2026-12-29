@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { FRAMES } from "@/lib/frames";
 import { startOpening } from "@/lib/opening";
