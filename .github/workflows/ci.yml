@@ -46,6 +46,8 @@ jobs:
         run: npm ci
       - name: Run ESLint
         run: npm run lint
+      - name: Generate Next.js types
+        run: npm exec -- next typegen
       - name: Typecheck
         run: npx tsc --noEmit
       - name: Build
