@@ -55,11 +55,33 @@ jobs:
           DEPLOY_USER: ${{ secrets.ROOT_USER }}
           SSH_PRIVATE_KEY: ${{ secrets.POUDEL_CLOUD }}
         run: |
+          set -euo pipefail
+          : "${CLOUD_HOST:?CLOUD_HOST secret is required}"
+          : "${DEPLOY_USER:?ROOT_USER secret is required}"
+          : "${SSH_PRIVATE_KEY:?POUDEL_CLOUD secret is required}"
+
           umask 077
           install -m 700 -d "$HOME/.ssh"
-          printf '%s\n' "$SSH_PRIVATE_KEY" > "$HOME/.ssh/rima_deploy_key"
-          chmod 600 "$HOME/.ssh/rima_deploy_key"
-          ssh-keyscan -H "$CLOUD_HOST" >> "$HOME/.ssh/known_hosts"
+          SSH_KEY="$HOME/.ssh/rima_deploy_key"
+          printf '%s\n' "$SSH_PRIVATE_KEY" > "$SSH_KEY"
+          chmod 600 "$SSH_KEY"
+          if ! ssh-keygen -y -f "$SSH_KEY" >/dev/null; then
+            echo "::error::POUDEL_CLOUD must contain a valid, unencrypted private SSH key."
+            exit 1
+          fi
+
+          KNOWN_HOSTS="$HOME/.ssh/known_hosts"
+          for attempt in 1 2 3; do
+            if ssh-keyscan -T 10 -H "$CLOUD_HOST" > "$KNOWN_HOSTS" 2>/dev/null && [ -s "$KNOWN_HOSTS" ]; then
+              break
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              echo "::error::Could not retrieve the VPS SSH host key on port 22. Check CLOUD_HOST and allow inbound TCP 22 from GitHub Actions in the Oracle Cloud and VPS firewalls."
+              exit 1
+            fi
+            sleep $((attempt * 5))
+          done
+
           printf 'SSH_KEY=%s\n' "$HOME/.ssh/rima_deploy_key" >> "$GITHUB_ENV"
           printf 'CLOUD_HOST=%s\n' "$CLOUD_HOST" >> "$GITHUB_ENV"
           printf 'DEPLOY_USER=%s\n' "$DEPLOY_USER" >> "$GITHUB_ENV"
