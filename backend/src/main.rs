@@ -6,6 +6,9 @@ use tokio::net::TcpListener;
 use tower_http::trace::TraceLayer;
 use tracing_subscriber::FmtSubscriber;
 
+mod auth;
+mod emails;
+
 #[derive(Serialize)]
 struct HealthResponse {
     status: &'static str,
@@ -44,13 +47,17 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .route("/", get(home))
         .route("/health", get(health))
         .route("/rima/healthz", get(health))
+        .merge(auth::router()?)
         .layer(TraceLayer::new_for_http());
 
     tracing::info!(%address, "Rima backend listening");
 
-    axum::serve(listener, app)
-        .with_graceful_shutdown(shutdown_signal())
-        .await?;
+    axum::serve(
+        listener,
+        app.into_make_service_with_connect_info::<SocketAddr>(),
+    )
+    .with_graceful_shutdown(shutdown_signal())
+    .await?;
 
     Ok(())
 }

@@ -10,8 +10,7 @@
     --line: #D8D5DF;
     --disabled-surface: #E8E6EC;
     --disabled-ink: #5E5A62;
-    --focus: #5B4B5F;
-    --serif: Georgia, serif
+    --focus: #5B4B5F
 }
 
 @media (prefers-color-scheme: dark) {
@@ -28,65 +27,19 @@
     }
 }
 
-html {
-    scroll-behavior: smooth
-}
-
-* {
-    box-sizing: border-box
-}
-
-body {
-    margin: 0;
-    min-height: 100vh;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: system-ui, sans-serif;
-    font-size: 17px;
-    line-height: 1.5;
-    overflow-x: hidden
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+    width: 0;
+    height: 0
 }
 
 body:has(.site.opening) {
-    overflow: hidden
+    overflow: hidden;
+    touch-action: none
 }
 
-header {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    align-items: center;
-    gap: 16px;
-    width: min(100%, 1280px);
-    margin-inline: auto;
-    padding: 20px clamp(20px, 5vw, 56px)
-}
-
-#home {
-    justify-self: start;
-    width: 48px;
-    height: 48px;
-    padding: 0;
-    border: 0;
-    border-radius: 14px;
-    background: none;
-    cursor: pointer;
-    transition: background-color .2s ease
-}
-
-#home:hover {
-    background: var(--surface)
-}
-
-#home:active {
-    background: var(--line);
-    transform: scale(.96)
-}
-
-#logo {
-    display: block;
-    width: 100%;
-    height: 100%;
-    overflow: visible
+.site.opening #veil {
+    visibility: visible
 }
 
 .site.opening #logo {
@@ -155,18 +108,25 @@ nav a[aria-current="page"] {
     gap: 8px
 }
 
-.discord-login {
+.site-login-link {
+    display: inline-flex;
     min-height: 44px;
+    align-items: center;
+    justify-content: center;
     padding-inline: 16px;
     border: 1px solid var(--line);
     border-radius: 14px;
-    background: var(--disabled-surface);
-    color: var(--disabled-ink);
-    font: inherit;
+    background: var(--surface);
+    color: var(--ink);
     font-size: 16px;
     font-weight: 600;
     white-space: nowrap;
-    cursor: not-allowed
+    text-decoration: none;
+    transition: background-color .2s ease
+}
+
+.site-login-link:hover {
+    background: var(--disabled-surface)
 }
 
 .mobile-menu-toggle {
@@ -252,6 +212,201 @@ nav a[aria-current="page"] {
     color: var(--soft);
     font-size: 1.0625rem;
     line-height: 1.5
+}
+
+.auth-page-shell {
+    display: grid;
+    min-height: 100svh;
+    place-items: center;
+    padding: clamp(20px, 5vw, 56px)
+}
+
+.auth-card {
+    width: min(100%, 480px);
+    padding: clamp(24px, 6vw, 48px);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    background: var(--surface);
+    box-shadow: 0 20px 60px rgb(0 0 0 / .08)
+}
+
+.auth-back-link,
+.auth-inline-link,
+.auth-switch a {
+    color: var(--clay);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px
+}
+
+.auth-back-link {
+    display: inline-block;
+    margin-bottom: 28px;
+    font-size: .95rem
+}
+
+.auth-eyebrow {
+    margin: 0 0 8px;
+    color: var(--clay);
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase
+}
+
+.auth-title {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    font-size: clamp(2rem, 1.5rem + 2vw, 2.6rem);
+    font-weight: 650;
+    letter-spacing: -.04em;
+    line-height: 1.1
+}
+
+.auth-description {
+    margin: 12px 0 24px;
+    color: var(--soft)
+}
+
+.auth-form,
+.auth-alternative-actions {
+    display: grid;
+    gap: 14px
+}
+
+.auth-alternative-actions {
+    margin-bottom: 22px
+}
+
+.auth-field {
+    display: grid;
+    gap: 6px
+}
+
+.auth-field label {
+    font-weight: 600
+}
+
+.auth-field input {
+    width: 100%;
+    min-height: 50px;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--bg);
+    color: var(--ink);
+    font: inherit;
+    font-size: max(1rem, 1em)
+}
+
+.auth-field input:user-invalid {
+    border-color: #b42318
+}
+
+.auth-password-row {
+    position: relative
+}
+
+.auth-password-row input {
+    padding-inline-end: 74px
+}
+
+.auth-password-toggle {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 8px;
+    padding-inline: 10px;
+    border: 0;
+    background: transparent;
+    color: var(--clay);
+    font: inherit;
+    font-size: .9rem;
+    font-weight: 650;
+    cursor: pointer
+}
+
+.auth-hint,
+.auth-feedback,
+.auth-switch {
+    margin: 0;
+    font-size: .9rem
+}
+
+.auth-hint {
+    color: var(--soft)
+}
+
+.auth-primary-button,
+.auth-secondary-button {
+    display: inline-flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+    transition: opacity .2s ease, background-color .2s ease
+}
+
+.auth-primary-button {
+    margin-top: 4px;
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--bg)
+}
+
+.auth-secondary-button {
+    width: 100%;
+    background: var(--bg);
+    color: var(--ink)
+}
+
+.auth-primary-button:disabled,
+.auth-secondary-button:disabled {
+    opacity: .6;
+    cursor: not-allowed
+}
+
+.auth-feedback {
+    margin-top: 16px;
+    overflow-wrap: anywhere
+}
+
+.auth-feedback.is-error {
+    color: #b42318
+}
+
+.auth-feedback.is-info,
+.auth-session {
+    color: var(--soft)
+}
+
+.auth-session {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--bg)
+}
+
+.auth-session p {
+    margin: 0;
+    overflow-wrap: anywhere
+}
+
+.auth-session strong {
+    color: var(--ink)
+}
+
+.auth-switch {
+    margin-top: 22px;
+    color: var(--soft);
+    text-align: center
 }
 
 :where(a, button):focus-visible {
@@ -447,12 +602,13 @@ li:hover b {
 
 /* page pieces rise in as the logo lands */
 nav,
-.discord-login,
+.site-login-link,
 .hero>*:not(#river) {
     transition: opacity .4s, transform .7s cubic-bezier(.2, .9, .2, 1)
 }
 
 .site.closed nav,
+.site.closed .site-login-link,
 .site.closed .discord-login,
 .site.closed .hero>*:not(#river) {
     opacity: 0;
@@ -488,25 +644,47 @@ h1 .w {
 
 @media (prefers-reduced-motion:reduce) {
     html {
-        scroll-behavior: auto
-    }
-
-    *,
-    *::before,
-    *::after {
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: .01ms !important;
         scroll-behavior: auto !important
     }
 
+    .site.closed nav,
+    .site.closed .site-login-link,
+    .site.closed .discord-login,
+    .site.closed .hero>*:not(#river),
+    .site.closed h1 .w {
+        opacity: 1;
+        transform: none;
+        filter: none
+    }
+
+    nav,
+    .hero>*:not(#river) {
+        transition: opacity 0s, transform 0s
+    }
+
+    .site-login-link {
+        transition: opacity 0s, transform 0s, background-color .2s ease
+    }
+
+    h1 .w,
     .rise {
         opacity: 1;
-        transform: none
+        transform: none;
+        filter: none;
+        transition: none
     }
 
     #tale i {
-        opacity: 1
+        opacity: 1;
+        transition: none
+    }
+
+    li b {
+        transition: color .3s
+    }
+
+    li:hover b {
+        translate: none
     }
 }
 
@@ -529,10 +707,10 @@ h1 .w {
         border-color: CanvasText
     }
 
-    .discord-login {
-        border-color: GrayText;
+    .site-login-link {
+        border-color: LinkText;
         background: Canvas;
-        color: GrayText
+        color: LinkText
     }
 
     nav a[aria-current="page"] {
@@ -555,84 +733,6 @@ h1 .w {
     background: var(--ink);
     pointer-events: none;
     z-index: 1002
-}
-
-nav span {
-    display: inline-block;
-    transition: opacity .2s, transform .35s cubic-bezier(.2, 1.4, .3, 1)
-}
-
-.site.closed nav span {
-    opacity: 0;
-    transform: translateX(-18px);
-    transition: none
-}
-
-nav span:nth-child(2) {
-    transition-delay: .03s
-}
-
-nav span:nth-child(3) {
-    transition-delay: .06s
-}
-
-/* phones and small screens */
-html {
-    -webkit-text-size-adjust: 100%;
-    text-size-adjust: 100%
-}
-
-body {
-    -webkit-tap-highlight-color: transparent
-}
-
-body:has(.site.opening) {
-    touch-action: none
-}
-
-header {
-    padding-top: max(28px, env(safe-area-inset-top));
-    padding-left: max(clamp(20px, 5vw, 56px), env(safe-area-inset-left));
-    padding-right: max(clamp(20px, 5vw, 56px), env(safe-area-inset-right))
-}
-
-.hero {
-    min-height: calc(100vh - 104px);
-    min-height: calc(100svh - 104px)
-}
-
-.story div {
-    min-height: 100vh;
-    min-height: 100svh
-}
-
-.end {
-    min-height: 80svh;
-    padding-bottom: max(96px, env(safe-area-inset-bottom))
-}
-
-.cta,
-#again {
-    min-height: 48px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center
-}
-
-@media (hover:none) {
-    li:hover b {
-        color: inherit;
-        translate: none
-    }
-
-    .cta:hover {
-        background: none;
-        color: inherit
-    }
-
-    nav a:hover {
-        color: inherit
-    }
 }
 
 @media (max-width:640px) {
@@ -760,7 +860,7 @@ header {
         padding-inline: 10px
     }
 
-    .discord-login {
+    .site-login-link {
         padding-inline: 12px;
         font-size: 14px
     }
