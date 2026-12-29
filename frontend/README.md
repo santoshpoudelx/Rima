@@ -22,16 +22,26 @@ This project uses [`next/font`](https://nextjs.org/docs/app/building-your-applic
 
 ## Backend API
 
-Set `NEXT_PUBLIC_API_URL` in `.env.local` to the public API origin. The local
-value is `https://api.rima.com.np`; see `.env.example`. Use
-`process.env.NEXT_PUBLIC_API_URL` in frontend code that makes API requests.
-Set the same variable in the deployment environment before building the app.
+Set `NEXT_PUBLIC_API_URL` in `.env.local` to the API origin. Use
+`http://localhost:8080` for local backend development and
+`https://api.rima.com.np` in production; see `.env.example`. Set the matching
+value in the deployment environment before building the app.
+
+## Firebase Authentication
+
+Authentication is handled by the backend; no Firebase credentials are exposed
+to the browser. Keep Firebase and Google OAuth credentials in the backend
+environment only. Enable Email/Password, Google, and Anonymous providers in
+Firebase Authentication. Email/password accounts receive a verification link,
+and reset requests use Firebase's password-reset link. New email/password and
+Google accounts request a welcome email from the backend; anonymous accounts
+do not.
 
 ## CI
 
-GitHub Actions checks dependency advisories, ESLint, TypeScript, and the
-production build on pushes, pull requests, and a weekly schedule. Vercel handles
-deployment separately.
+GitHub Actions checks Rust formatting, Clippy, tests, dependency advisories,
+frontend ESLint, TypeScript, and the production build on pushes, pull requests,
+and a weekly schedule. Vercel handles deployment separately.
 
 ## Learn More
 
