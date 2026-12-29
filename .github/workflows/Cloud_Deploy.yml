@@ -1,0 +1,116 @@
+name: Deploy frontend
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-frontend
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    name: Build and deploy frontend
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Next.js standalone output
+        run: npm run build
+        env:
+          NEXT_PUBLIC_API_URL: https://app.rima.com.np/api
+          NEXT_PUBLIC_SITE_URL: https://rima.com.np
+
+      - name: Package standalone output
+        run: |
+          mkdir -p .deploy/.next/static
+          cp -a .next/standalone/. .deploy/
+          cp -a .next/static/. .deploy/.next/static/
+          cp -a public .deploy/public
+          tar -czf "$RUNNER_TEMP/rima-frontend.tar.gz" -C .deploy .
+
+      - name: Configure SSH
+        env:
+          CLOUD_HOST: ${{ secrets.CLOUD_HOST }}
+          DEPLOY_USER: ${{ secrets.ROOT_USER }}
+          SSH_PRIVATE_KEY: ${{ secrets.POUDEL_CLOUD }}
+        run: |
+          umask 077
+          install -m 700 -d "$HOME/.ssh"
+          printf '%s\n' "$SSH_PRIVATE_KEY" > "$HOME/.ssh/rima_deploy_key"
+          chmod 600 "$HOME/.ssh/rima_deploy_key"
+          ssh-keyscan -H "$CLOUD_HOST" >> "$HOME/.ssh/known_hosts"
+          printf 'SSH_KEY=%s\n' "$HOME/.ssh/rima_deploy_key" >> "$GITHUB_ENV"
+          printf 'CLOUD_HOST=%s\n' "$CLOUD_HOST" >> "$GITHUB_ENV"
+          printf 'DEPLOY_USER=%s\n' "$DEPLOY_USER" >> "$GITHUB_ENV"
+
+      - name: Copy build to VPS
+        run: |
+          scp -i "$SSH_KEY" \
+            -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes \
+            "$RUNNER_TEMP/rima-frontend.tar.gz" \
+            "$DEPLOY_USER@$CLOUD_HOST:/tmp/rima-frontend-${GITHUB_SHA}.tar.gz"
+
+      - name: Start or restart frontend with PM2
+        run: |
+          ssh -i "$SSH_KEY" \
+            -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes \
+            "$DEPLOY_USER@$CLOUD_HOST" \
+            "RELEASE_ID=$GITHUB_SHA ARCHIVE=/tmp/rima-frontend-$GITHUB_SHA.tar.gz bash -s" <<'REMOTE'
+          set -euo pipefail
+          APP_DIR="$HOME/apps/rima-frontend"
+          RELEASE_DIR="$APP_DIR/releases/$RELEASE_ID"
+          mkdir -p "$RELEASE_DIR"
+          tar -xzf "$ARCHIVE" -C "$RELEASE_DIR"
+          rm -f "$ARCHIVE"
+          ln -sfn "$RELEASE_DIR" "$APP_DIR/current"
+
+          if pm2 describe rima-frontend >/dev/null 2>&1; then
+            PORT=3000 HOSTNAME=127.0.0.1 NODE_ENV=production pm2 restart rima-frontend --update-env
+          else
+            PORT=3000 HOSTNAME=127.0.0.1 NODE_ENV=production \
+              pm2 start "$APP_DIR/current/server.js" --name rima-frontend --cwd "$APP_DIR/current"
+          fi
+          pm2 save
+
+          for attempt in $(seq 1 20); do
+            if curl --fail --silent --max-time 3 http://127.0.0.1:3000/ >/dev/null; then
+              exit 0
+            fi
+            sleep 3
+          done
+          echo "Frontend did not respond on 127.0.0.1:3000."
+          exit 1
+          REMOTE
+
+      - name: Verify public HTTPS response
+        run: |
+          curl --fail --silent --show-error \
+            --retry 12 \
+            --retry-connrefused \
+            --retry-delay 5 \
+            --max-time 10 \
+            https://app.rima.com.np/ \
+            --output /dev/null

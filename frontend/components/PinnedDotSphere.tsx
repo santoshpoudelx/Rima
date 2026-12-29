@@ -23,8 +23,17 @@ interface Rock extends RingParticle {
   shape: number[];
 }
 
-export default function PinnedDotSphere() {
+interface PinnedDotSphereProps {
+  scrollProgress?: number;
+}
+
+export default function PinnedDotSphere({ scrollProgress }: PinnedDotSphereProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const scrollProgressRef = useRef<number | undefined>(scrollProgress);
+
+  useEffect(() => {
+    scrollProgressRef.current = scrollProgress;
+  }, [scrollProgress]);
 
   useEffect(() => {
     const c = canvasRef.current;
@@ -129,8 +138,8 @@ export default function PinnedDotSphere() {
 
     const L: Vec3 = [-0.66, -0.45, 0.6];
     let R = 100;
-    let current = 0;
-    let target = 0;
+    let current = Math.max(0, Math.min(1, scrollProgressRef.current ?? 0));
+    let target = current;
     let last = 0;
     let lastScrollY = window.scrollY;
     let rafId = 0;
@@ -357,6 +366,7 @@ export default function PinnedDotSphere() {
     const onScroll = () => {
       const delta = window.scrollY - lastScrollY;
       lastScrollY = window.scrollY;
+      if (scrollProgressRef.current !== undefined) return;
       if (delta !== 0) nudge(delta);
     };
 
@@ -376,6 +386,9 @@ export default function PinnedDotSphere() {
 
       const dt = Math.min(50, time - last);
       last = time;
+      if (scrollProgressRef.current !== undefined) {
+        target = Math.max(0, Math.min(1, scrollProgressRef.current));
+      }
       const move = (target - current) * (1 - Math.exp(-dt / 250));
       const cap = dt * 0.00012;
       current += Math.max(-cap, Math.min(cap, move));
