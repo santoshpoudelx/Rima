@@ -1,5 +1,2 @@
 .agents/
 .claude/
-*cloud/
-*docs/
-*.patch
