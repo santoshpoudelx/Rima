@@ -60,8 +60,8 @@ jobs:
           : "${CLOUD_HOST:?CLOUD_HOST secret is required}"
           : "${DEPLOY_USER:?ROOT_USER secret is required}"
           : "${SSH_PRIVATE_KEY:?POUDEL_CLOUD secret is required}"
-          SSH_PORT="${CLOUD_PORT:-22}"
-          if [[ ! "$SSH_PORT" =~ ^[0-9]{1,5}$ ]] || (( 10#$SSH_PORT < 1 || 10#$SSH_PORT > 65535 )); then
+          CLOUD_PORT="${CLOUD_PORT:-22}"
+          if [[ ! "$CLOUD_PORT" =~ ^[0-9]{1,5}$ ]] || (( 10#$CLOUD_PORT < 1 || 10#$CLOUD_PORT > 65535 )); then
             echo "::error::CLOUD_PORT must be a TCP port number from 1 to 65535."
             exit 1
           fi
@@ -78,11 +78,11 @@ jobs:
 
           KNOWN_HOSTS="$HOME/.ssh/known_hosts"
           for attempt in 1 2 3; do
-            if ssh-keyscan -p "$SSH_PORT" -T 10 -H "$CLOUD_HOST" > "$KNOWN_HOSTS" 2>/dev/null && [ -s "$KNOWN_HOSTS" ]; then
+            if ssh-keyscan -p "$CLOUD_PORT" -T 10 -H "$CLOUD_HOST" > "$KNOWN_HOSTS" 2>/dev/null && [ -s "$KNOWN_HOSTS" ]; then
               break
             fi
             if [ "$attempt" -eq 3 ]; then
-              echo "::error::Could not retrieve the VPS SSH host key on port $SSH_PORT. Check CLOUD_HOST and allow inbound TCP $SSH_PORT from GitHub Actions in the Oracle Cloud and VPS firewalls."
+              echo "::error::Could not retrieve the VPS SSH host key on port $CLOUD_PORT. Check CLOUD_HOST and allow inbound TCP $CLOUD_PORT from GitHub Actions in the Oracle Cloud and VPS firewalls."
               exit 1
             fi
             sleep $((attempt * 5))
@@ -90,7 +90,7 @@ jobs:
 
           printf 'SSH_KEY=%s\n' "$HOME/.ssh/rima_deploy_key" >> "$GITHUB_ENV"
           printf 'CLOUD_HOST=%s\n' "$CLOUD_HOST" >> "$GITHUB_ENV"
-          printf 'CLOUD_PORT=%s\n' "$SSH_PORT" >> "$GITHUB_ENV"
+          printf 'CLOUD_PORT=%s\n' "$CLOUD_PORT" >> "$GITHUB_ENV"
           printf 'DEPLOY_USER=%s\n' "$DEPLOY_USER" >> "$GITHUB_ENV"
 
       - name: Copy build to VPS
