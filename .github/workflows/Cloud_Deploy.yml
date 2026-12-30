@@ -58,9 +58,9 @@ jobs:
         run: |
           set -euo pipefail
           : "${CLOUD_HOST:?CLOUD_HOST secret is required}"
+          : "${CLOUD_PORT:?CLOUD_PORT secret is required}"
           : "${DEPLOY_USER:?ROOT_USER secret is required}"
           : "${SSH_PRIVATE_KEY:?POUDEL_CLOUD secret is required}"
-          CLOUD_PORT="${CLOUD_PORT:-22}"
           if [[ ! "$CLOUD_PORT" =~ ^[0-9]{1,5}$ ]] || (( 10#$CLOUD_PORT < 1 || 10#$CLOUD_PORT > 65535 )); then
             echo "::error::CLOUD_PORT must be a TCP port number from 1 to 65535."
             exit 1
