@@ -52,13 +52,13 @@ jobs:
       - name: Configure SSH
         env:
           CLOUD_HOST: ${{ secrets.CLOUD_HOST }}
-          CLOUD_PORT: ${{ secrets.CLOUD_PORT || vars.CLOUD_PORT }}
+          CLOUD_PORT: ${{ secrets.SSH_PORT }}
           DEPLOY_USER: ${{ secrets.ROOT_USER }}
           SSH_PRIVATE_KEY: ${{ secrets.POUDEL_CLOUD }}
         run: |
           set -euo pipefail
           : "${CLOUD_HOST:?CLOUD_HOST secret is required}"
-          : "${CLOUD_PORT:?CLOUD_PORT secret or variable is required}"
+          : "${CLOUD_PORT:?SSH_PORT secret is required}"
           : "${DEPLOY_USER:?ROOT_USER secret is required}"
           : "${SSH_PRIVATE_KEY:?POUDEL_CLOUD secret is required}"
           if [[ ! "$CLOUD_PORT" =~ ^[0-9]{1,5}$ ]] || (( 10#$CLOUD_PORT < 1 || 10#$CLOUD_PORT > 65535 )); then
